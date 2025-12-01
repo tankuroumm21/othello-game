@@ -1,0 +1,48 @@
+.othello-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 50px);
+  grid-template-rows: repeat(8, 50px);
+  border: 2px solid #333;
+  gap: 1px;
+  background-color: #333;
+}
+
+.board-row {
+  display: contents; /* Allows cells to directly be children of grid */
+}
+
+.cell {
+  width: 50px;
+  height: 50px;
+  background-color: #006400; /* Dark green for board */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.cell.valid-move {
+  box-shadow: inset 0 0 0 2px yellow; /* Highlight valid moves */
+}
+
+.disk {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.cell.white .disk {
+  background-color: white;
+}
+
+.cell.black .disk {
+  background-color: black;
+}
